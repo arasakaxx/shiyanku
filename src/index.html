@@ -2,11 +2,12 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data: 'self'; img-src data:; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#102e34"><title>試驗庫｜本機知識庫</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./vendor/type.css"><link rel="stylesheet" href="./style.css">
-<script defer src="./vendor/jszip.min.js"></script><script type="module" src="./app.mjs"></script></head>
-<body><a class="skip" href="#main">跳至主要內容</a><header><div class="bar"><a class="brand" href="#docs" aria-label="試驗庫首頁"><i class="brandmark" aria-hidden="true"></i>試驗庫</a>
+<script defer src="./vendor/jszip.min.js"></script><script type="module" src="./start.mjs"></script></head>
+<body><template id="shell-zh"><a class="skip" href="#main">跳至主要內容</a><header><div class="bar"><a class="brand" href="#docs" aria-label="試驗庫首頁"><i class="brandmark" aria-hidden="true"></i>試驗庫</a>
 <nav aria-label="主要導覽"><a href="#docs">文件</a><a href="#ask">問答</a><a href="#test">驗收</a><a href="#glossary">同義詞表</a><a href="#cost">成本試算</a><a href="#help">說明</a></nav>
-<div class="device"><i></i><span id="offline">本機模式</span></div><button id="theme" class="theme" title="切換深淺色" aria-label="切換深淺色">◐</button></div></header>
+<select id="language" aria-label="介面語言"><option value="zh">繁體中文</option><option value="en">English</option></select><div class="device"><i></i><span id="offline">本機模式</span></div><button id="theme" class="theme" title="切換深淺色" aria-label="切換深淺色">◐</button></div></header>
 <main id="main" tabindex="-1"></main><footer><span>試驗庫</span><span>文件與運算都留在這台裝置</span></footer>
 <div id="notice" role="status" aria-live="polite"></div>
 <dialog id="dialog"><div id="dialog-body"></div><form method="dialog"><button class="close" aria-label="關閉視窗">×</button></form></dialog>
-<noscript>請啟用 JavaScript 以在本機執行試驗庫。</noscript></body></html>
+</template><!-- ENGLISH_SHELL -->
+<noscript>Enable JavaScript to use Shiyanku. 請啟用 JavaScript 以在本機執行試驗庫。</noscript></body></html>

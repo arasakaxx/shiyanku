@@ -52,7 +52,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/shiyanku/';
-const out=resolve(root,'screenshots');await mkdir(out,{recursive:true});
+const out=resolve(root,'.work/zh-acceptance');await mkdir(out,{recursive:true});
 function basicPDF(text) {
   const stream='BT /F1 12 Tf 20 100 Td ('+text+') Tj ET';
   const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
@@ -255,5 +255,10 @@ try{
   for(const [w,h,name] of [[1440,900,'desktop'],[390,844,'mobile']]){
     const result=await browserRun(w,h,name);console.log(JSON.stringify(result));results.push(result);
   }
-  await writeFile(resolve(root,'tests/browser-results.json'),JSON.stringify(results,null,2)+'\n');
+  const accepted=JSON.parse(await readFile(resolve(root,'tests/browser-results.json'),'utf8'));
+  for(const [i,run] of results.entries()){
+    const metrics=rows=>rows.map(({medianMs,maxMs,...quality})=>quality);
+    assert.deepEqual(metrics(run.measurements),metrics(accepted[i].measurements),'Chinese ranking or confidence changed');
+  }
+  await writeFile(resolve(out,'browser-results.json'),JSON.stringify(results,null,2)+'\n');
 }finally{server.close();}

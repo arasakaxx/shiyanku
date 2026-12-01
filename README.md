@@ -1,118 +1,124 @@
-# 試驗庫
+# Shiyanku — Trial Library
 
-用辦公室現有的電腦，測試公司的 SOP、報價規則與客訴紀錄能回答多少問題。檢索、檔案解析和驗收都在瀏覽器執行。本工具找出答案所在的段落，不會自己編寫答案。
+[繁體中文說明與驗收結果](README.zh-TW.md) · [Live site](https://arasakaxx.github.io/shiyanku/) · [Captioned walkthrough (2:28)](demo/shiyanku-walkthrough.mp4)
 
-**線上試用：https://arasakaxx.github.io/shiyanku/**　學生作者：[arasakaxx](https://github.com/arasakaxx)
+Can a small assembly shop answer staff questions using the procedures it already has? Shiyanku runs that trial in a browser on an office computer. Each result quotes a passage and gives its filename and line. A manager can see which questions the library covers, inspect the misses and print a report before deciding whether to expand the trial. Files and searches stay on the device.
 
-## 啟動與示範
+## Try it in 60 seconds
 
-在專案目錄執行以下指令。正式版已放在 `dist/`，可直接使用。
+The English edition is included in this checkout. Serve the built application locally, then open [the English trial](http://localhost:8000/?lang=en).
 
 ```sh
-python3 -m http.server --directory dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-開啟 [本機試驗庫](http://localhost:8000/)。若只要讓這台電腦連線，可在指令後加上 `--bind 127.0.0.1`。首次開啟會從靜態伺服器載入介面、字型、解析器與示範資料。右上角顯示「離線就緒」後，可關掉網路並重新整理。本輪瀏覽器驗收使用 `/shiyanku/` 子路徑。
+1. Choose **Load sample company**, then **Run acceptance**. Clearisle Electronics Assembly is fictional. Its 31 files cover receiving, assembly, quotations, lead times, complaints and onboarding.
+2. Select the held-out set. **22 of 26** answerable questions have a correct passage in the hybrid top three. Open a missed question and compare its expected source and keyword with the returned text.
+3. In **Q&A**, ask `When should I inspect FX-81 spring probes?` and read the interval in the first passage. Try `What is QZX?` to see **Not found**.
+4. Return to **Acceptance** and choose **Export acceptance report**, then **Print or save PDF**. To reproduce the glossary experiment, choose **Load sample glossary** in **Glossary** and run acceptance again.
 
-1. 在首頁按「載入示範公司」，接著按「執行驗收」。澄嶼電子的 31 份文件與 100 道問題均為虛構示範資料。29 份文字規範各有五段，另有組裝價目與包材領用兩份 CSV。
-2. 切換開發題庫、保留題庫第一版與第二版。決策卡預設要求有答案題的前三名命中率達 80%，旁邊列出無答案題的誤答數。詞表起初為空，可載入示範同義詞表後重新驗收，查看命中變化及翻轉的題目。
-3. 在「問答」輸入「新來的同事第一天要去哪裡報到」。原問句會留在輸入框，第一段來自 HR-24。標示「可能相關」時可讀原文與前後文，或從這裡加入同義詞再比對。
-4. 按「匯出驗收報告」，再選「列印或另存 PDF」。報告列出日期、文件與段落數、三組題庫的比較表、決策與混合檢索的失敗明細。
+The header remembers the language selected on this device. A link ending in `?lang=en` or `?lang=zh` overrides that preference. On a first visit Chinese browser locales open Traditional Chinese and all others open English. The editions keep separate document libraries, glossaries, question sets and results. Wait for **Offline ready** before disconnecting and reloading. The existing public site is linked above. Round 3 was tested from the local `dist/` build.
 
-## 自己的文件與題庫
+## Run a trial with your own documents
 
-- 使用「新增文件」選檔或貼上文字，也可以直接拖入文件工作臺。支援 UTF-8 的 TXT、Markdown、CSV、HTML、含文字層的 PDF，以及 DOCX 本文。每份文件都可預覽與移除。
-- 文件以空行、長度與 CSV 列切段。索引及原文存在此瀏覽器、此網站的 IndexedDB，重新整理後直接讀取。表列的索引大小是 UTF-8 序列化大小，瀏覽器實際占用空間會不同。
-- 在「開發題庫」新增、編輯或刪除題目，也能匯出與匯入 UTF-8 CSV。第一列為 `問題,預期來源,預期關鍵字`。來源填完整檔名；無答案題將後兩欄留空。匯入會取代目前開發題庫。示範保留題維持原註記。
-- 在「同義詞表」將同組詞彙每行填一個。可新增、編輯、刪除或匯入／匯出 CSV。CSV 的第一列為 `同義詞組`，之後每列是一組詞彙。示範詞表有 16 組，須自行按鈕載入；匯入 CSV 會取代本機詞表。每道失敗題旁也能直接新增同義詞。
-- 「成本試算」可修改月份、購置費、維護費、每月電費、詞元用量與單價。每欄都有預設值，試算金額均為可討論的假設。
+Add or drop UTF-8 text, Markdown, CSV, HTML, text-layer PDF or DOCX, or paste text directly. Check a passage against its surrounding lines. In Acceptance, enter questions staff actually ask and label the expected filename and a short phrase present in the answer. Leave both fields blank for an unanswerable question. The English CSV header is `Question,Expected source,Expected keyword`. Import replaces the editable development set. Keep a separate set of unseen questions to test later.
 
-## 檢索與計分
+Start with an empty glossary. From a missed question, add terms that mean the same thing at your company and rerun acceptance to see exactly which questions changed. For example, connecting *bid* and *offer* fixes a development miss. **Costs** lets you compare editable equipment, maintenance, electricity and API assumptions in New Taiwan dollars.
 
-文字先做 NFKC 正規化，統一大小寫、連字號與中阿數字。查詢移除常見中英文疑問詞及虛詞，用繁中斷詞器辨識內容詞，並展開本機同義詞表。文件標題、分類與 CSV 表頭一同建立索引。數量區間會核對單位與端點，每一筆符合的數字給予一個檢索特徵。純數字完整比對，避免把「600」拆成「60」與單價混淆。
+## How retrieval and acceptance work
 
-| 排序設定 | 值與用途 |
-| --- | --- |
-| 正文與段落長度 | 一般文字依空行切段，長行以 500 字分段。CSV 依完整資料列切分並保留表頭。 |
-| 詞元與字元片段 | BM25 使用完整英文詞／料號、中文雙字與斷出的較長詞。字元路徑使用二連與三連片段。兩條路徑都保留低權重的中文單字回退。 |
-| 欄位與單字權重 | 標題、分類、表頭詞頻乘 0.32；正文詞頻權重為 1。單字回退乘 0.12，以保留部分相符的段落。 |
-| BM25 | k₁ = 1.2 控制詞頻飽和，b = 0.75 校正段長。原始得分除以「原始得分＋查詢特徵 IDF 總量」，縮放至可和餘弦分數相加。 |
-| 字元餘弦 | 以平滑 IDF 與次線性詞頻組成向量；欄位加權後小於 1 的詞頻保留原值。數量級距符合時，查詢與段落共享同一個 IDF 維度。 |
-| 混合與返回段數 | 正規化 BM25 占 55%，字元餘弦占 45%。三種模式各自按正分排序，最多列前三段；同分沿用文件及段落順序。 |
+The two editions use the [same retrieval engine](src/engine.mjs). Text is split at paragraph boundaries, with long lines split at 500 characters. Each CSV row keeps its header. Normalization handles character width, case, hyphens and numbers. BM25 matches words and intact part codes. Character n-grams use TF-IDF cosine similarity on overlapping pairs and triples. Hybrid combines normalized BM25 (55%) with cosine (45%). Title, category and table header terms carry weight 0.32 against body weight 1. The shared query parser filters common question words, expands local synonyms and checks quantities against compatible units and range endpoints. English uses the existing tokenizer and ranking rules.
 
-**信心標示**只看該模式的首段。每個相異內容詞計一次，直接命中、同義詞或適用數量級距皆算涵蓋。首段涵蓋嚴格過半（> 0.5）標示「找到」；只有部分文字特徵相符時標示「可能相關」，照常顯示段落、提示先閱讀原文。沒有正分候選才標示「找不到」。標示反映用詞涵蓋程度，仍可能找到同主題但缺少答案的段落。
+Up to three positive-scoring passages are shown. **Found** means the first passage covers more than half of the distinct query content terms. A partial match gives **Possibly relevant**. No positive-scoring passage gives **Not found**. A confident label can still accompany a passage that lacks the answer.
 
-**排名指標**只用有答案題作分母。首段或前三段須命中預期來源，且指定關鍵字須在返回的該段原文。MRR@3 為首個命中名次倒數的平均，沒命中計零。無答案題另計三種信心分布。錯拒是有答案題被標示「找不到」，誤答是無答案題被標示「找到」。各組的回應時間中位數涵蓋該組全部問題。決策卡顯示有答案題的前三名命中率與無答案題的誤答數。
+A hit requires the expected filename and, when supplied, its keyword in the same returned passage. Hit@1 and Hit@3 divide hits by answerable questions. MRR@3 averages the reciprocal of the first correct rank, with zero for a miss. **F/P/N** means Found / Possibly relevant / Not found. Unanswerable counts are shown in reverse order so the last column of that group counts false assurances. False refusals count answerable questions labelled Not found. The decision card shows hybrid Hit@3 against an editable target (default 80%) and separately reports false assurances. Latency is the median search time over all questions, excluding rendering.
 
-## 示範公司實測
+## English results · Clearisle Electronics Assembly
 
-第一版保留題已用於發現上一輪的拒答問題，因此本輪只以第二版作為未參與調整的題庫。程式、文件、詞表與驗收方式在本機提交 `c12966c` 凍結後，才另行撰寫第二版 30 道問題及預期來源。三組題庫各有 4 道無答案題，開發題有 36 道有答案題，兩版保留題各有 26 道有答案題。保留題由實作代理採員工或業務的語氣撰寫，尚待真實使用者獨立驗證。
+The 29 original four-paragraph procedures and records plus two CSV tables produced 127 passages. Development has 40 questions (36 answerable) and held-out has 30 (26 answerable). Each has four deliberately unanswerable questions. The optional sample glossary has 16 groups.
 
-第二版題目在提交 `72bfca5` 標註完畢後才首次計分。看到數字後，唯一的程式差異在瀏覽器測試的 PDF 文字比對：列印檔的「又」被擷取為相容字形「⼜」，故雙方字串均先做 NFKC 再比對。題庫、文件、詞表、排名、信心規則及報告內容均沿用凍結版本。
+Local commit `69df4e2` froze the English corpus, development questions, glossary and initial interface before the held-out questions were written. Commit `ab957b8` sealed their wording and labels before the first measurement. The later language-switch change preloads the two interfaces and shares service-worker registration so switching languages requires no new request. The corpus, labels, glossary and retrieval engine used for scoring stayed frozen. Both language datasets were authored for the trial. Independent staff validation remains outstanding.
 
-2026-12-01，以 Chromium 156.0.8078.4 在同一台 Mac 測量。桌面為 1440×900，手機尺寸為 390×844 視窗。兩個尺寸的排名與信心標示逐題相同。
-
-| 題庫 | 詞表 | 模式 | 排名分母 | 第一名 | 前三名 | MRR@3 | 有答案（找到／可能／找不到） | 無答案（找不到／可能／找到） | 錯拒／誤答 | 中位數 ms（桌面／手機視窗） |
+| Set | Glossary | Method | Answerable | Hit@1 | Hit@3 | MRR@3 | Answerable F/P/N | Unanswerable N/P/F | False refusals / assurances | Median ms desktop / mobile |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 開發 | 無 | 混合 | 36 | 83.33% | 86.11% | 0.8472 | 23／13／0 | 0／4／0 | 0／0 | 0.20／0.30 |
-| 開發 | 無 | BM25 | 36 | 83.33% | 86.11% | 0.8472 | 23／12／1 | 0／4／0 | 1／0 | 0.10／0.75 |
-| 開發 | 無 | n-gram | 36 | 83.33% | 86.11% | 0.8426 | 23／13／0 | 0／4／0 | 0／0 | 0.10／0.20 |
-| 開發 | 有 | 混合 | 36 | 88.89% | 94.44% | 0.9167 | 25／11／0 | 0／4／0 | 0／0 | 0.20／0.85 |
-| 開發 | 有 | BM25 | 36 | 88.89% | 94.44% | 0.9167 | 25／11／0 | 0／4／0 | 0／0 | 0.10／0.20 |
-| 開發 | 有 | n-gram | 36 | 88.89% | 94.44% | 0.9120 | 25／11／0 | 0／4／0 | 0／0 | 0.20／0.80 |
-| 保留一 | 無 | 混合 | 26 | 69.23% | 92.31% | 0.8013 | 2／24／0 | 0／4／0 | 0／0 | 0.30／0.30 |
-| 保留一 | 無 | BM25 | 26 | 69.23% | 92.31% | 0.8077 | 2／24／0 | 0／4／0 | 0／0 | 0.20／0.60 |
-| 保留一 | 無 | n-gram | 26 | 61.54% | 88.46% | 0.7436 | 2／24／0 | 0／4／0 | 0／0 | 0.20／0.30 |
-| 保留一 | 有 | 混合 | 26 | 69.23% | 92.31% | 0.8077 | 4／22／0 | 0／4／0 | 0／0 | 0.30／0.30 |
-| 保留一 | 有 | BM25 | 26 | 69.23% | 96.15% | 0.8205 | 4／22／0 | 0／4／0 | 0／0 | 0.20／0.30 |
-| 保留一 | 有 | n-gram | 26 | 61.54% | 92.31% | 0.7628 | 4／22／0 | 0／4／0 | 0／0 | 0.20／0.25 |
-| 保留二 | 無 | 混合 | 26 | 65.38% | 80.77% | 0.7308 | 1／25／0 | 0／4／0 | 0／0 | 0.30／0.30 |
-| 保留二 | 無 | BM25 | 26 | 65.38% | 80.77% | 0.7308 | 1／25／0 | 0／4／0 | 0／0 | 0.20／0.20 |
-| 保留二 | 無 | n-gram | 26 | 61.54% | 80.77% | 0.7051 | 1／25／0 | 0／4／0 | 0／0 | 0.20／0.20 |
-| 保留二 | 有 | 混合 | 26 | 65.38% | 80.77% | 0.7308 | 1／25／0 | 0／4／0 | 0／0 | 0.35／0.40 |
-| 保留二 | 有 | BM25 | 26 | 65.38% | 80.77% | 0.7308 | 1／25／0 | 0／4／0 | 0／0 | 0.20／0.20 |
-| 保留二 | 有 | n-gram | 26 | 61.54% | 80.77% | 0.7051 | 1／25／0 | 0／4／0 | 0／0 | 0.30／0.35 |
+| Development | off | BM25 | 36 | 80.56% | 91.67% | 0.8519 | 23/13/0 | 2/2/0 | 0/0 | 0.10/0.10 |
+| Development | off | n-gram | 36 | 75.00% | 86.11% | 0.8009 | 21/15/0 | 0/4/0 | 0/0 | 0.25/0.30 |
+| Development | off | Hybrid | 36 | 80.56% | 88.89% | 0.8380 | 22/14/0 | 0/4/0 | 0/0 | 0.20/0.20 |
+| Development | on | BM25 | 36 | 88.89% | 97.22% | 0.9213 | 25/11/0 | 2/2/0 | 0/0 | 0.10/0.10 |
+| Development | on | n-gram | 36 | 80.56% | 91.67% | 0.8565 | 23/13/0 | 0/4/0 | 0/0 | 0.20/0.20 |
+| Development | on | Hybrid | 36 | 86.11% | 94.44% | 0.8935 | 24/12/0 | 0/4/0 | 0/0 | 0.20/0.20 |
+| Held-out | off | BM25 | 26 | 57.69% | 76.92% | 0.6731 | 2/24/0 | 0/4/0 | 0/0 | 0.10/0.10 |
+| Held-out | off | n-gram | 26 | 61.54% | 80.77% | 0.7051 | 2/24/0 | 0/4/0 | 0/0 | 0.30/0.30 |
+| Held-out | off | Hybrid | 26 | 65.38% | 84.62% | 0.7372 | 2/24/0 | 0/4/0 | 0/0 | 0.30/0.30 |
+| Held-out | on | BM25 | 26 | 57.69% | 76.92% | 0.6731 | 2/24/0 | 0/4/0 | 0/0 | 0.10/0.10 |
+| Held-out | on | n-gram | 26 | 61.54% | 80.77% | 0.7051 | 2/24/0 | 0/4/0 | 0/0 | 0.30/0.30 |
+| Held-out | on | Hybrid | 26 | 65.38% | 84.62% | 0.7372 | 2/24/0 | 0/4/0 | 0/0 | 0.30/0.30 |
 
-**第二版保留題達到預設 80% 試做門檻。** 使用示範詞表的混合檢索在 26 道有答案題中，17 道第一名命中，21 道前三名命中（80.77%）。25 道有答案題標示「可能相關」，需要讀原文確認；5 道未能在前三段找回指定答案。4 道無答案題也全數標示「可能相關」，因此有段落可讀，嚴重誤答為 0。示範詞表未改變這組的混合檢索命中率。第一版有答案題的混合錯拒則從上一輪的 13/26 降為 0/26。
+The glossary lifted development hybrid Hit@3 from 32/36 to 34/36. On held-out questions it stayed at 22/26. Four answerable questions missed the top three. All four unanswerable questions produced **Possibly relevant** passages in every held-out configuration, so a reader still has to recognize when the answer is missing. [English browser measurements](tests/english-results.json)
 
-31 份文件共 156 段，索引序列化後為 778,135 位元組。桌面及手機視窗建索引各用 51.8、21.1 ms。十八組設定中，最慢單題分別為 2.50、11.70 ms。時間涵蓋索引計算或檢索排序，不含畫面繪製。
+## Chinese results · 澄嶼電子
 
-## 測試與截圖
+These are the accepted round-2 measurements, including the original timing samples. The development set was used during implementation. The first held-out set exposed a refusal problem and was used in revision. The second was written after the Chinese freeze and scored after its labels were sealed. Each held-out set contains 26 answerable questions and four unanswerable questions. In round 3 all 18 rows reproduced the accepted ranking, confidence and error counts at both viewport sizes.
 
-程式使用原生 JavaScript。編譯與單元測試只需 Node.js，本次使用 26.0.0。瀏覽器解析器為 PDF.js 5.6.205（附字元對照表）與 JSZip 3.10.1，字型為本機隨附的 Noto Sans TC／Noto Serif TC 字集，其他字元使用裝置字型。授權檔放在 `src/vendor/` 和 `dist/vendor/`。
+| Set | Glossary | Method | Answerable | Hit@1 | Hit@3 | MRR@3 | Answerable F/P/N | Unanswerable N/P/F | False refusals / assurances | Median ms desktop / mobile |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | off | Hybrid | 36 | 83.33% | 86.11% | 0.8472 | 23/13/0 | 0/4/0 | 0/0 | 0.20/0.30 |
+| Development | off | BM25 | 36 | 83.33% | 86.11% | 0.8472 | 23/12/1 | 0/4/0 | 1/0 | 0.10/0.75 |
+| Development | off | n-gram | 36 | 83.33% | 86.11% | 0.8426 | 23/13/0 | 0/4/0 | 0/0 | 0.10/0.20 |
+| Development | on | Hybrid | 36 | 88.89% | 94.44% | 0.9167 | 25/11/0 | 0/4/0 | 0/0 | 0.20/0.85 |
+| Development | on | BM25 | 36 | 88.89% | 94.44% | 0.9167 | 25/11/0 | 0/4/0 | 0/0 | 0.10/0.20 |
+| Development | on | n-gram | 36 | 88.89% | 94.44% | 0.9120 | 25/11/0 | 0/4/0 | 0/0 | 0.20/0.80 |
+| Held-out 1 | off | Hybrid | 26 | 69.23% | 92.31% | 0.8013 | 2/24/0 | 0/4/0 | 0/0 | 0.30/0.30 |
+| Held-out 1 | off | BM25 | 26 | 69.23% | 92.31% | 0.8077 | 2/24/0 | 0/4/0 | 0/0 | 0.20/0.60 |
+| Held-out 1 | off | n-gram | 26 | 61.54% | 88.46% | 0.7436 | 2/24/0 | 0/4/0 | 0/0 | 0.20/0.30 |
+| Held-out 1 | on | Hybrid | 26 | 69.23% | 92.31% | 0.8077 | 4/22/0 | 0/4/0 | 0/0 | 0.30/0.30 |
+| Held-out 1 | on | BM25 | 26 | 69.23% | 96.15% | 0.8205 | 4/22/0 | 0/4/0 | 0/0 | 0.20/0.30 |
+| Held-out 1 | on | n-gram | 26 | 61.54% | 92.31% | 0.7628 | 4/22/0 | 0/4/0 | 0/0 | 0.20/0.25 |
+| Held-out 2 | off | Hybrid | 26 | 65.38% | 80.77% | 0.7308 | 1/25/0 | 0/4/0 | 0/0 | 0.30/0.30 |
+| Held-out 2 | off | BM25 | 26 | 65.38% | 80.77% | 0.7308 | 1/25/0 | 0/4/0 | 0/0 | 0.20/0.20 |
+| Held-out 2 | off | n-gram | 26 | 61.54% | 80.77% | 0.7051 | 1/25/0 | 0/4/0 | 0/0 | 0.20/0.20 |
+| Held-out 2 | on | Hybrid | 26 | 65.38% | 80.77% | 0.7308 | 1/25/0 | 0/4/0 | 0/0 | 0.35/0.40 |
+| Held-out 2 | on | BM25 | 26 | 65.38% | 80.77% | 0.7308 | 1/25/0 | 0/4/0 | 0/0 | 0.20/0.20 |
+| Held-out 2 | on | n-gram | 26 | 61.54% | 80.77% | 0.7051 | 1/25/0 | 0/4/0 | 0/0 | 0.30/0.35 |
+
+Hybrid on the second held-out set retrieved the right passage in the top three for 21/26 questions (80.77%) with or without the glossary. The four unanswerable questions were all labelled Possibly relevant. [Accepted Chinese browser measurements](tests/browser-results.json) · [Original Chinese report](README.zh-TW.md)
+
+## Screenshots and walkthrough
+
+| English screen | Desktop · 1440×900 | Mobile viewport · 390×844 |
+|---|---|---|
+| Document library | [Desktop](screenshots/en/desktop-documents.png) | [Mobile](screenshots/en/mobile-documents.png) |
+| Q&A · Possibly relevant | [Desktop](screenshots/en/desktop-qa.png) | [Mobile](screenshots/en/mobile-qa.png) |
+| Acceptance · decision card | [Desktop](screenshots/en/desktop-acceptance.png) | [Mobile](screenshots/en/mobile-acceptance.png) |
+| Glossary | [Desktop](screenshots/en/desktop-glossary.png) | [Mobile](screenshots/en/mobile-glossary.png) |
+| Comparison table | [Desktop](screenshots/en/desktop-comparison.png) | [Mobile](screenshots/en/mobile-comparison.png) |
+| Printable report | [Desktop](screenshots/en/desktop-report.png) | [Mobile](screenshots/en/mobile-report.png) |
+
+The walkthrough records the local English build from an empty browser profile through search, glossary editing, report export and an offline reload. The English captions are burned in and supplied separately. The recording is H.264, 1440×900 and 2 minutes 28 seconds. [Watch the MP4](demo/shiyanku-walkthrough.mp4) · [WebVTT captions](demo/shiyanku-walkthrough.vtt) · [16-frame contact sheet](demo/contact-sheet.jpg)
+
+## Rebuild and verify
 
 ```sh
 npm run build
 npm test
+npm install
 npm run acceptance
 ```
 
-執行瀏覽器驗收需有 Playwright Core 及相容的本機 Chromium。可使用專案可載入的 `playwright-core`，或以 `PLAYWRIGHT_MODULE` 指定已安裝的 `playwright-core/index.mjs` 絕對路徑。可用 `CHROME_PATH` 指定瀏覽器執行檔。本輪採 Playwright Core 1.62.1，使用 `CHROME_SINGLE_PROCESS=1` 在受限 macOS 環境執行。驗收會自行啟動只監聽回送位址的靜態伺服器。
+Building and running the 27 unit tests need only Node.js. Browser acceptance additionally needs Playwright Core and a compatible Chromium. Set `CHROME_PATH` to an installed Chromium executable, or provide the browser expected by Playwright. An existing Playwright installation can be selected with `PLAYWRIGHT_MODULE`, the absolute path to its `index.mjs`. The tests start a loopback-only server under `/shiyanku/`. This run used Node.js 26.0.0, Playwright Core 1.62.1 and Chromium 156.0.8078.4 on macOS, with `CHROME_SINGLE_PROCESS=1`.
 
-- 23 項單元測試涵蓋繁中與英文虛詞、混合料號、檢索與評分手算、單字比對、數量級距與端點、雙向詞表、CSV 引號與跨行欄位、跨文件前後文邊界、拒答、獨立的排序與三段信心標示、排名分母與兩類錯誤、兩版保留題標註及跨次驗收的命中變化。
-- 瀏覽器驗收逐題將排名與 Node 測試程式核對，再逐列讀取介面及報告的十八組數字，重算單題時間中位數。流程也涵蓋首頁兩步驗收、保留原問句、問答頁直接加詞、自由提問、展開前後文、從錯題加詞、詞表編輯／刪除及 CSV 往返、驗收前後比較、PDF 輸出、六種文件格式、拖放、移除、貼文查找、開發題庫編修及匯入／匯出、門檻修改、成本重算與深色切換。
-- 兩個尺寸皆驗收通過。初次載入後至重載前的操作、查詢、驗收及列印各有 **0 筆網路請求、0 筆主控台錯誤**。切為離線後重載，索引與詞表均已還原，亦可新增 PDF 後查詢及再次驗收，伺服器收到 0 筆新增請求。另以內建 PDF 解析器讀回實際輸出，核對三組比較表標題及所有決策失敗題目。
-- [瀏覽器驗收原始數據](tests/browser-results.json) 包含各視窗、各設定的實測耗時、網路與錯誤計數，以及列印產生的 PDF 位元組數。
+Browser tests compare individual ranks and confidence labels with Node, check the on-screen tables and printed PDFs, import documents, edit vocabulary and questions, and restore local work offline. Both editions passed at both viewport sizes with zero requests during measured operations after initial loading, zero console errors and zero new server requests during offline reload. Mobile results use a desktop browser at phone dimensions.
 
-| 畫面 | 桌面 | 手機尺寸 |
-| --- | --- | --- |
-| 文件與索引 | [文件工作臺](screenshots/desktop-documents.png) | [文件工作臺](screenshots/mobile-documents.png) |
-| 問答與出處 | [檢索段落](screenshots/desktop-qa.png) | [檢索段落](screenshots/mobile-qa.png) |
-| 問句與信心標示 | [可能相關](screenshots/desktop-confidence.png) | [可能相關](screenshots/mobile-confidence.png) |
-| 驗收結果 | [驗收指標](screenshots/desktop-acceptance.png) | [驗收指標](screenshots/mobile-acceptance.png) |
-| 決策卡 | [決策與錯題](screenshots/desktop-decision.png) | [決策與錯題](screenshots/mobile-decision.png) |
-| 同義詞表 | [本機詞表](screenshots/desktop-glossary.png) | [本機詞表](screenshots/mobile-glossary.png) |
-| 重驗比較 | [前後差異](screenshots/desktop-comparison.png) | [前後差異](screenshots/mobile-comparison.png) |
-| 驗收報告 | [報告預覽](screenshots/desktop-report.png) | [報告預覽](screenshots/mobile-report.png) |
+## Limits and privacy
 
-## 隱私、限制與後續
+The trial runs for one person in one browser profile. IndexedDB stores documents and the index under the site's origin. Changing the host or port opens a different workspace. Clearing site data or ending a private session removes saved work. Offline caching requires an initial visit over HTTPS or localhost.
 
-網站資料保留在同一個瀏覽器與來源位址。清除網站資料、退出無痕模式或更換通訊埠，都會影響原資料的可見性。首次快取須使用 localhost 或 HTTPS。要自行核對流量，可在「離線就緒」後清空開發者工具的網路紀錄，再匯入資料、查詢與執行驗收。
+Extraction uses DOCX body paragraphs and a PDF's text layer. Scanned pages need OCR first. Complex columns, diagrams and tables can lose their reading order. Retrieval is lexical: unfamiliar wording, similar part numbers and cross-language questions can miss. Read the cited passage before making an operational decision. The small fictional sets measure this implementation on these records. They do not establish accuracy on another company's documents.
 
-掃描 PDF 沒有文字層時需先做 OCR。加密或損毀的檔案無法處理，DOCX 擷取本文段落。圖像、複雜表格和多欄版面可能遺失原本的閱讀順序。系統可處理中英混合字串及英文檢索，跨語言翻譯與同義改寫會影響命中率。檔名與關鍵字命中也無法取代人工校閱。
+## Authorship, dates and licences
 
-瀏覽器分頁適合單人試做。試做成功後，可將相同的索引邏輯放在一台辦公室電腦，於區域網路加入存取控制、共用文件管理與備份，再視需要評估小型本機語言模型。
+All original project work falls within **1–7 December 2026**. The recorded work took place on **1 December 2026** (Taipei). The first rounds produced the Chinese interface, shared engine, parsers and storage integration, original Chinese sample company and question sets, tests, screenshots and acceptance report. Round 3 on the same date added the English edition, original English documents and questions, glossary, English tests and measurements, bilingual documentation, screenshots and captioned walkthrough.
 
-## AI 協作揭露
+The project was started by a student author who decides where it is published and entered. Claude Code screened the problem, wrote the specifications and reviewed each round in a real browser. OpenAI Codex wrote the code, tests and sample data, and captured the screenshots. All sample company data is fictional. Original project code is distributed under the [MIT licence](LICENSE).
 
-本作品由學生作者發起，並由其決定公開與參賽。題目篩選、規格制定與每一輪的瀏覽器實測審查由 Claude Code 進行（共三輪，前兩輪退回修改）。程式碼、自動化測試與截圖由 OpenAI Codex 撰寫與執行。示範公司的文件、價格與題庫全部是為本專案撰寫的虛構資料。
+Pre-existing components bundled for offline use are [PDF.js 5.6.205 (Apache-2.0)](src/vendor/LICENSE-pdfjs.txt), [Adobe character maps (redistribution terms)](src/vendor/LICENSE-cmaps.txt), [JSZip 3.10.1 (MIT or GPLv3, used under MIT)](src/vendor/LICENSE-jszip.md), and [Noto Sans TC and Noto Serif TC font subsets (SIL OFL 1.1)](src/vendor/LICENSE-font.txt). Node.js, the Python static server, Playwright Core, Chromium and FFmpeg with libx264 are development, testing or recording tools and are not bundled with the browser application.

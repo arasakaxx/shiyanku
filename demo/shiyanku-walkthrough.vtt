@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.000
+Can a small assembly shop find answers in its own procedures before buying an AI service?
+This trial runs on an office laptop. The documents stay in the browser.
+
+2
+00:00:09.000 --> 00:00:18.000
+Load Clearisle Electronics Assembly, a fictional supplier. Its 31 files include work instructions, case records and two tables.
+
+3
+00:00:18.000 --> 00:00:31.000
+Look up a fixture by its part code. The first passage gives the inspection interval; its filename and line number identify the source.
+
+4
+00:00:31.000 --> 00:00:40.000
+Now try an unknown part code. With no matching features, the trial says Not found and leaves the result list empty.
+
+5
+00:00:40.000 --> 00:00:52.000
+Run acceptance before loading a glossary. The same questions are scored with BM25, character n-grams and their weighted combination.
+
+6
+00:00:52.000 --> 00:01:03.000
+The decision card uses top-three hits on answerable questions. False assurances count unanswerable questions marked Found. Inspect both before expanding.
+
+7
+00:01:03.000 --> 00:01:14.000
+A salesperson asks about a bid, but the source calls it an offer. Open the failed question to see what was expected and what was returned.
+
+8
+00:01:14.000 --> 00:01:25.000
+Add bid and offer to one synonym group. The glossary works in both directions and is saved on this device.
+
+9
+00:01:25.000 --> 00:01:36.000
+Save the terms and run the test again. The comparison identifies the question that changed from a miss to a hit.
+
+10
+00:01:36.000 --> 00:01:47.000
+Export the report for the manager. It includes both question sets, the measurement settings, the decisions and the missed passages.
+
+11
+00:01:47.000 --> 00:01:56.000
+Network check: the browser recorded 0 requests after initial load during search, acceptance, glossary editing and report export.
+
+12
+00:01:56.000 --> 00:02:06.000
+Disconnect and reload. The service worker restores the app, the saved report reopens, and the local server receives 0 new requests.
+
+13
+00:02:06.000 --> 00:02:16.000
+Read the passage before relying on it. Scanned pages need OCR. Multi-column documents can lose their reading order. This is a single-user trial.
+
+14
+00:02:16.000 --> 00:02:28.000
+Try the English demo or inspect the source. All sample company data is fictional.

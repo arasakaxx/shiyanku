@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/unit.test.mjs",
-    "acceptance": "node tests/browser.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "acceptance": "node tests/browser.mjs && node tests/english-browser.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.62.1"
