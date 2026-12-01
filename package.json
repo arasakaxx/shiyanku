@@ -1,0 +1,13 @@
+{
+  "name": "shiyanku",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "acceptance": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

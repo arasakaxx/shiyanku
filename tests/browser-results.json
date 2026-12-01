@@ -1,0 +1,1012 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "browser": "156.0.8078.4",
+    "docs": 31,
+    "chunks": 156,
+    "indexBytes": 778135,
+    "indexMs": 51.80000001192093,
+    "measurements": [
+      {
+        "set": "dev",
+        "glossary": "off",
+        "mode": "hybrid",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 23,
+            "possible": 13,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8333333333333334,
+        "top3": 0.8611111111111112,
+        "mrr": 0.8472222222222222,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.40000003576278687
+      },
+      {
+        "set": "dev",
+        "glossary": "off",
+        "mode": "bm25",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 23,
+            "possible": 12,
+            "none": 1
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8333333333333334,
+        "top3": 0.8611111111111112,
+        "mrr": 0.8472222222222222,
+        "refused": 1,
+        "falseAnswers": 0,
+        "medianMs": 0.10000002384185791,
+        "maxMs": 2.5
+      },
+      {
+        "set": "dev",
+        "glossary": "off",
+        "mode": "ngram",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 23,
+            "possible": 13,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8333333333333334,
+        "top3": 0.8611111111111112,
+        "mrr": 0.8425925925925927,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.10000002384185791,
+        "maxMs": 0.30000001192092896
+      },
+      {
+        "set": "dev",
+        "glossary": "on",
+        "mode": "hybrid",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 25,
+            "possible": 11,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8888888888888888,
+        "top3": 0.9444444444444444,
+        "mrr": 0.9166666666666666,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.5
+      },
+      {
+        "set": "dev",
+        "glossary": "on",
+        "mode": "bm25",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 25,
+            "possible": 11,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8888888888888888,
+        "top3": 0.9444444444444444,
+        "mrr": 0.9166666666666666,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.10000002384185791,
+        "maxMs": 0.30000001192092896
+      },
+      {
+        "set": "dev",
+        "glossary": "on",
+        "mode": "ngram",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 25,
+            "possible": 11,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8888888888888888,
+        "top3": 0.9444444444444444,
+        "mrr": 0.9120370370370371,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.40000003576278687
+      },
+      {
+        "set": "held",
+        "glossary": "off",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 2,
+            "possible": 24,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9230769230769231,
+        "mrr": 0.8012820512820512,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 0.5
+      },
+      {
+        "set": "held",
+        "glossary": "off",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 2,
+            "possible": 24,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9230769230769231,
+        "mrr": 0.8076923076923077,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.6000000238418579
+      },
+      {
+        "set": "held",
+        "glossary": "off",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 2,
+            "possible": 24,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.8846153846153846,
+        "mrr": 0.7435897435897435,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.6000000238418579
+      },
+      {
+        "set": "held",
+        "glossary": "on",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 4,
+            "possible": 22,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9230769230769231,
+        "mrr": 0.8076923076923077,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 0.5999999642372131
+      },
+      {
+        "set": "held",
+        "glossary": "on",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 4,
+            "possible": 22,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9615384615384616,
+        "mrr": 0.8205128205128206,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.30000001192092896
+      },
+      {
+        "set": "held",
+        "glossary": "on",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 4,
+            "possible": 22,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.9230769230769231,
+        "mrr": 0.7628205128205128,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.20000004768371582,
+        "maxMs": 0.3999999761581421
+      },
+      {
+        "set": "held2",
+        "glossary": "off",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 0.5
+      },
+      {
+        "set": "held2",
+        "glossary": "off",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.30000001192092896
+      },
+      {
+        "set": "held2",
+        "glossary": "off",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7051282051282052,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.20000004768371582,
+        "maxMs": 0.5
+      },
+      {
+        "set": "held2",
+        "glossary": "on",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.3499999940395355,
+        "maxMs": 0.9000000357627869
+      },
+      {
+        "set": "held2",
+        "glossary": "on",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.40000003576278687
+      },
+      {
+        "set": "held2",
+        "glossary": "on",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7051282051282052,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.29999998211860657,
+        "maxMs": 0.40000003576278687
+      }
+    ],
+    "requestsAfterLoad": 0,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "offlineReload": true,
+    "printedPdfBytes": 1266040,
+    "offlineServerRequests": 0
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "browser": "156.0.8078.4",
+    "docs": 31,
+    "chunks": 156,
+    "indexBytes": 778135,
+    "indexMs": 21.100000023841858,
+    "measurements": [
+      {
+        "set": "dev",
+        "glossary": "off",
+        "mode": "hybrid",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 23,
+            "possible": 13,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8333333333333334,
+        "top3": 0.8611111111111112,
+        "mrr": 0.8472222222222222,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 1.100000023841858
+      },
+      {
+        "set": "dev",
+        "glossary": "off",
+        "mode": "bm25",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 23,
+            "possible": 12,
+            "none": 1
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8333333333333334,
+        "top3": 0.8611111111111112,
+        "mrr": 0.8472222222222222,
+        "refused": 1,
+        "falseAnswers": 0,
+        "medianMs": 0.75,
+        "maxMs": 11.700000047683716
+      },
+      {
+        "set": "dev",
+        "glossary": "off",
+        "mode": "ngram",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 23,
+            "possible": 13,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8333333333333334,
+        "top3": 0.8611111111111112,
+        "mrr": 0.8425925925925927,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 2.399999976158142
+      },
+      {
+        "set": "dev",
+        "glossary": "on",
+        "mode": "hybrid",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 25,
+            "possible": 11,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8888888888888888,
+        "top3": 0.9444444444444444,
+        "mrr": 0.9166666666666666,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.8499999642372131,
+        "maxMs": 7.600000023841858
+      },
+      {
+        "set": "dev",
+        "glossary": "on",
+        "mode": "bm25",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 25,
+            "possible": 11,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8888888888888888,
+        "top3": 0.9444444444444444,
+        "mrr": 0.9166666666666666,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 4.100000023841858
+      },
+      {
+        "set": "dev",
+        "glossary": "on",
+        "mode": "ngram",
+        "n": 40,
+        "answerable": 36,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 25,
+            "possible": 11,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.8888888888888888,
+        "top3": 0.9444444444444444,
+        "mrr": 0.9120370370370371,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.7999999821186066,
+        "maxMs": 2.199999988079071
+      },
+      {
+        "set": "held",
+        "glossary": "off",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 2,
+            "possible": 24,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9230769230769231,
+        "mrr": 0.8012820512820512,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 0.5999999642372131
+      },
+      {
+        "set": "held",
+        "glossary": "off",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 2,
+            "possible": 24,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9230769230769231,
+        "mrr": 0.8076923076923077,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.5999999642372131,
+        "maxMs": 1.9000000357627869
+      },
+      {
+        "set": "held",
+        "glossary": "off",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 2,
+            "possible": 24,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.8846153846153846,
+        "mrr": 0.7435897435897435,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.2999999523162842,
+        "maxMs": 0.6000000238418579
+      },
+      {
+        "set": "held",
+        "glossary": "on",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 4,
+            "possible": 22,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9230769230769231,
+        "mrr": 0.8076923076923077,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 1.300000011920929
+      },
+      {
+        "set": "held",
+        "glossary": "on",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 4,
+            "possible": 22,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6923076923076923,
+        "top3": 0.9615384615384616,
+        "mrr": 0.8205128205128206,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.2999999523162842,
+        "maxMs": 0.3999999761581421
+      },
+      {
+        "set": "held",
+        "glossary": "on",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 4,
+            "possible": 22,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.9230769230769231,
+        "mrr": 0.7628205128205128,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.25,
+        "maxMs": 0.40000003576278687
+      },
+      {
+        "set": "held2",
+        "glossary": "off",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.30000001192092896,
+        "maxMs": 0.5
+      },
+      {
+        "set": "held2",
+        "glossary": "off",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.19999998807907104,
+        "maxMs": 0.40000003576278687
+      },
+      {
+        "set": "held2",
+        "glossary": "off",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7051282051282052,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.20000004768371582,
+        "maxMs": 0.5
+      },
+      {
+        "set": "held2",
+        "glossary": "on",
+        "mode": "hybrid",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.3999999761581421,
+        "maxMs": 0.6000000238418579
+      },
+      {
+        "set": "held2",
+        "glossary": "on",
+        "mode": "bm25",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6538461538461539,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7307692307692307,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.20000004768371582,
+        "maxMs": 0.5
+      },
+      {
+        "set": "held2",
+        "glossary": "on",
+        "mode": "ngram",
+        "n": 30,
+        "answerable": 26,
+        "unknown": 4,
+        "labels": {
+          "answerable": {
+            "found": 1,
+            "possible": 25,
+            "none": 0
+          },
+          "unknown": {
+            "found": 0,
+            "possible": 4,
+            "none": 0
+          }
+        },
+        "top1": 0.6153846153846154,
+        "top3": 0.8076923076923077,
+        "mrr": 0.7051282051282052,
+        "refused": 0,
+        "falseAnswers": 0,
+        "medianMs": 0.3499999940395355,
+        "maxMs": 0.9000000357627869
+      }
+    ],
+    "requestsAfterLoad": 0,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "offlineReload": true,
+    "printedPdfBytes": 1266059,
+    "offlineServerRequests": 0
+  }
+]
