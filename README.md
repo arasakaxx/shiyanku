@@ -115,14 +115,4 @@ npm run acceptance
 
 ## AI 協作揭露
 
-本作品由學生作者指導並負責測試規劃。程式碼由 AI 程式代理撰寫，OpenAI Codex 負責實作，Claude Code 的分工是規格制定與審查。本輪單元測試、瀏覽器操作、數字核對與截圖由 Codex 依學生作者指示執行。學生本人複測及 Claude Code 最終審查尚待確認。
-
-## 本機版本紀錄
-
-工作區限制將根目錄的 `.git` 設為唯讀。本機 Git 儲存庫的資料目錄放在 `history.git/`，工作樹仍是本專案目錄。可用以下指令查看提交、工作樹及遠端設定。
-
-```sh
-git --git-dir=history.git log -1 --oneline
-git --git-dir=history.git status --short --branch
-git --git-dir=history.git remote -v
-```
+本作品由學生作者發起，並由其決定公開與參賽。題目篩選、規格制定與每一輪的瀏覽器實測審查由 Claude Code 進行（共三輪，前兩輪退回修改）。程式碼、自動化測試與截圖由 OpenAI Codex 撰寫與執行。示範公司的文件、價格與題庫全部是為本專案撰寫的虛構資料。
