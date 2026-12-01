@@ -1,12 +1,6 @@
 import {readCSV} from './csv.mjs';
 
-export const sampleGlossary = [
-  ['客戶','客人','買方'], ['貼裝','打件','SMT'], ['雙面','兩面'], ['接頭','插座','連接器'],
-  ['量具','尺'], ['報價','quotation','quote'], ['有效期限','valid','效期'],
-  ['識別證','工作證','員工證'], ['置物櫃','櫃子'], ['防靜電','ESD'],
-  ['治具','fixture'], ['物料表','BOM','用料清單'], ['齊料','備齊','料齊'],
-  ['量產','大貨'], ['工單','製令'], ['回焊','迴焊','reflow']
-];
+export {sampleGlossary} from './terms.mjs';
 
 export const normalizeTerm = s=>s.normalize('NFKC').trim().toLowerCase().replace(/[‐‑‒–—−]/g,'-');
 export function validateGlossary(groups) {

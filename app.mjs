@@ -1,7 +1,7 @@
 import {buildIndex, indexBytes, retrieve, contextWindow, confidence, isFailure, fold, tokens, grams} from './engine.mjs';
 import {sampleDocs,sampleCases} from './sample.mjs';
 import {heldoutCases} from './heldout.mjs';
-import {heldoutV2} from './heldout-v2.mjs';
+import {heldoutV2} from './edition.mjs';
 import {sampleGlossary,normalizeTerm,validateGlossary,parseGlossaryCSV,glossaryCSV} from './glossary.mjs';
 import {assess,modeNames,setNames} from './assessment.mjs';
 import {exportCases,importCases} from './csv.mjs';
@@ -9,6 +9,11 @@ import {readDocument} from './files.mjs';
 import {restore,persist} from './store.mjs';
 import {drawBoard} from './board.mjs';
 
+import {offlineReady} from './offline.mjs';
+
+export async function mount(){
+const controller=new AbortController();
+const listen=(target,type,handler)=>target.addEventListener(type,handler,{signal:controller.signal});
 const $ = s=>document.querySelector(s);
 const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n=>n.toLocaleString('zh-TW',{maximumFractionDigits:2});
@@ -325,11 +330,11 @@ async function guarded(fn) {
   operations=operations.then(fn).catch(e=>note(e.message||'操作失敗，請再試一次。'));
   return operations;
 }
-document.addEventListener('click',e=>{
+listen(document,'click',e=>{
   const b=e.target.closest('[data-action]');
   if(b)guarded(()=>action(b.dataset.action,Number(b.dataset.id)));
 });
-document.addEventListener('submit',e=>{
+listen(document,'submit',e=>{
   if(e.target.method==='dialog')return;
   e.preventDefault();
   guarded(async()=>{
@@ -352,7 +357,7 @@ document.addEventListener('submit',e=>{
     }
   });
 });
-document.addEventListener('input',e=>{
+listen(document,'input',e=>{
   if(e.target.id==='filter'){filter=e.target.value;page=0;$('#doc-list').innerHTML=docList();}
   if(e.target.dataset.cost && e.target.checkValidity()){
     const cost=readCosts();
@@ -364,7 +369,7 @@ function readCosts() {
   if(!inputs.length||inputs.some(n=>!n.checkValidity()))return null;
   return Object.fromEntries(inputs.map(n=>[n.dataset.cost,n.valueAsNumber]));
 }
-document.addEventListener('change',e=>{
+listen(document,'change',e=>{
   const el=e.target;
   guarded(async()=>{
     if(el.id==='syn-file'&&el.files[0])await changeGlossary(parseGlossaryCSV(await el.files[0].text()));
@@ -386,19 +391,19 @@ document.addEventListener('change',e=>{
     if(el.dataset.cost){const cost=readCosts();if(cost)await save({cost});else el.reportValidity();}
   });
 });
-for(const type of ['dragover','drop'])document.addEventListener(type,e=>{
+for(const type of ['dragover','drop'])listen(document,type,e=>{
   if(!e.dataTransfer.types.includes('Files'))return;
   e.preventDefault();
   if(type==='drop'&&route()==='docs')guarded(()=>addFiles([...e.dataTransfer.files]));
 });
-document.addEventListener('keydown',e=>{if(e.target.id==='drop'&&['Enter',' '].includes(e.key)){e.preventDefault();addDialog();}});
+listen(document,'keydown',e=>{if(e.target.id==='drop'&&['Enter',' '].includes(e.key)){e.preventDefault();addDialog();}});
 const stored=localStorage.getItem('shiyanku-theme');
 document.documentElement.dataset.theme=stored??(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 $('#theme').onclick=()=>{
   const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
   document.documentElement.dataset.theme=t;localStorage.setItem('shiyanku-theme',t);
 };
-window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();render();window.scrollTo(0,0);main.focus({preventScroll:true});});
+listen(window,'hashchange',()=>{if(dialog.open)dialog.close();render();window.scrollTo(0,0);main.focus({preventScroll:true});});
 try{
   const saved=await restore();
   if(saved){
@@ -412,11 +417,10 @@ try{
   }
 }catch{note('無法開啟本機資料庫，請檢查瀏覽器的網站儲存設定。');}
 render();
-if('serviceWorker' in navigator){
-  try{
-    await navigator.serviceWorker.register('./sw.js');
-    await navigator.serviceWorker.ready;
-    if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
-    $('#offline').textContent='離線就緒';
-  }catch{$('#offline').textContent='離線快取不可用';}
+$('#offline').textContent=(await offlineReady)?'離線就緒':'離線快取不可用';
+return async()=>{
+  controller.abort();
+  await operations;
+  clearTimeout(noticeTimer);
+};
 }
